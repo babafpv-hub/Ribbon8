@@ -1,0 +1,82 @@
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Quiet slate; strong colour comes only from the lights. -->
+    <SolidColorBrush x:Key="Slate" Color="#1b2227" />
+    <SolidColorBrush x:Key="Raised" Color="#2a343b" />
+    <SolidColorBrush x:Key="Track" Color="#3a464e" />
+    <SolidColorBrush x:Key="Light" Color="#eef3f2" />
+    <SolidColorBrush x:Key="Quiet" Color="#aeb9be" />
+    <SolidColorBrush x:Key="Clear" Color="Transparent" />
+
+    <FontFamily x:Key="ContentControlThemeFontFamily">Bahnschrift</FontFamily>
+
+    <Style x:Key="Label" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="Bahnschrift" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="Foreground" Value="{StaticResource Light}" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+
+    <!-- Every button in the window. Ui.Paint sets the colours for selected or not. -->
+    <Style x:Key="Chip" TargetType="ButtonBase">
+        <Setter Property="FontFamily" Value="Bahnschrift" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="Background" Value="{StaticResource Raised}" />
+        <Setter Property="Foreground" Value="{StaticResource Light}" />
+        <Setter Property="Padding" Value="13,7" />
+        <Setter Property="CornerRadius" Value="6" />
+        <Setter Property="UseSystemFocusVisuals" Value="True" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ButtonBase">
+                    <Grid x:Name="Root" Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding CornerRadius}">
+                        <Border x:Name="Hover" Background="White" Opacity="0" CornerRadius="{TemplateBinding CornerRadius}" />
+                        <ContentPresenter Content="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}"
+                            FontFamily="{TemplateBinding FontFamily}" FontSize="{TemplateBinding FontSize}" Margin="{TemplateBinding Padding}"
+                            HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center" />
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="CommonStates">
+                                <VisualState x:Name="Normal" />
+                                <VisualState x:Name="PointerOver"><VisualState.Setters><Setter Target="Hover.Opacity" Value=".08" /></VisualState.Setters></VisualState>
+                                <VisualState x:Name="Pressed"><VisualState.Setters><Setter Target="Hover.Opacity" Value=".16" /></VisualState.Setters></VisualState>
+                                <VisualState x:Name="Disabled"><VisualState.Setters><Setter Target="Root.Opacity" Value=".4" /></VisualState.Setters></VisualState>
+                                <VisualState x:Name="Checked" />
+                                <VisualState x:Name="CheckedPointerOver" />
+                                <VisualState x:Name="CheckedPressed" />
+                                <VisualState x:Name="CheckedDisabled"><VisualState.Setters><Setter Target="Root.Opacity" Value=".4" /></VisualState.Setters></VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- White block on a thick track, as in the mockup. -->
+    <x:Double x:Key="SliderHorizontalHeight">28</x:Double>
+    <x:Double x:Key="SliderHorizontalThumbWidth">18</x:Double>
+    <x:Double x:Key="SliderHorizontalThumbHeight">24</x:Double>
+    <x:Double x:Key="SliderInnerThumbWidth">0</x:Double>
+    <x:Double x:Key="SliderInnerThumbHeight">0</x:Double>
+    <CornerRadius x:Key="SliderThumbCornerRadius">4</CornerRadius>
+    <CornerRadius x:Key="SliderTrackCornerRadius">5</CornerRadius>
+    <x:Double x:Key="SliderPreContentMargin">2</x:Double>
+    <x:Double x:Key="SliderPostContentMargin">2</x:Double>
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Default">
+            <x:Double x:Key="SliderTrackThemeHeight">10</x:Double>
+            <SolidColorBrush x:Key="SliderOuterThumbBackground" Color="White" />
+            <SolidColorBrush x:Key="SliderThumbBorderBrush" Color="#60000000" />
+            <SolidColorBrush x:Key="SliderTrackFill" Color="#3a464e" />
+            <SolidColorBrush x:Key="SliderTrackFillPointerOver" Color="#3a464e" />
+            <SolidColorBrush x:Key="SliderTrackFillPressed" Color="#3a464e" />
+            <SolidColorBrush x:Key="SliderTrackFillDisabled" Color="#3a464e" />
+            <SolidColorBrush x:Key="SliderTrackValueFill" Color="#8d9aa1" />
+            <SolidColorBrush x:Key="SliderTrackValueFillPointerOver" Color="#a3afb5" />
+            <SolidColorBrush x:Key="SliderTrackValueFillPressed" Color="#a3afb5" />
+            <SolidColorBrush x:Key="SliderTrackValueFillDisabled" Color="#3a464e" />
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+</ResourceDictionary>
