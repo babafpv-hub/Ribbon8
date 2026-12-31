@@ -15,9 +15,17 @@ Unofficial: not made or supported by Fifine. Tested on one SC8 with Windows 11.
 2. Download the zip from [Releases](https://github.com/babafpv-hub/Ribbon8/releases/latest) and unpack it.
 3. Close Fifine's Genie program and start `Ribbon8.exe`.
 
-The app is not signed, so Windows may warn about an unknown publisher.
-
 To build it yourself you need the .NET 10 SDK: `dotnet build App -c Release -o dist/`
+
+## Before you install
+
+- **Two Microsoft downloads are needed first** (step 1 above). Without them the app does not start.
+- **Windows may warn about an unknown publisher**, because the app is not signed. If you would rather not trust the zip, build the app from the code here.
+- **It has been tested on one SC8 only**, with Windows 11. Another firmware version may behave differently.
+- **Mic Monitor lights white while it is on**, whatever colour you choose. The mixer seems to do that itself; the other buttons have not been checked.
+- **Not tested yet:** sleep and wake, unplugging the mixer while the app runs, and screen readers.
+
+Something not working? [Open an issue](https://github.com/babafpv-hub/Ribbon8/issues) and say which Windows version you have, what you did and what the lights did.
 
 ## What it does
 
@@ -33,8 +41,6 @@ To build it yourself you need the .NET 10 SDK: `dotnet build App -c Release -o d
 When you mute the mic, a red circle grows from the Mic knob over all lights; when you unmute, it shrinks back. **Mute** chooses which lights turn red (at least one) and dims that red, separately for the bar and for the pads and buttons (5% at least). Cycle and Flow run through the whole rainbow, or through up to 8 colours of your own (+ next to Colours). On the bar, every moving effect travels from light to light. **Out of sync** lets each light keep its own time. **Reset** gives the selected lights their original colours back. When the app isn't running, the SC8 goes back to its own lights.
 
 Do not run it together with the light page of Fifine's Genie program: they would fight over the lights.
-
-Mic Monitor lights white while it is on, whatever colour you choose. The mixer seems to do that itself.
 
 Settings and looks are in `%LOCALAPPDATA%\SC8Lights\looks.json`.
 
