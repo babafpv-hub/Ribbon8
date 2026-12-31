@@ -10,12 +10,14 @@ Unofficial: not made or supported by Fifine. Tested on one SC8 with Windows 11.
 
 ## Start it
 
-You need Windows, the .NET 10 SDK and the Windows App Runtime 2.7. In this folder:
+1. Install the [.NET 10 Desktop Runtime (x64)](https://dotnet.microsoft.com/download/dotnet/10.0) and the
+   [Windows App Runtime 2.7 (x64)](https://learn.microsoft.com/windows/apps/windows-app-sdk/downloads).
+2. Download the zip from [Releases](https://github.com/babafpv-hub/Ribbon8/releases/latest) and unpack it.
+3. Close Fifine's Genie program and start `Ribbon8.exe`.
 
-```
-dotnet build App -c Release -o dist/
-dist\Ribbon8.exe
-```
+The app is not signed, so Windows may warn about an unknown publisher.
+
+To build it yourself you need the .NET 10 SDK: `dotnet build App -c Release -o dist/`
 
 ## What it does
 
@@ -47,3 +49,7 @@ Settings and looks are in `%LOCALAPPDATA%\SC8Lights\looks.json`.
 
 Switches: `--tray` starts without a window; `--data=FOLDER` uses another settings folder;
 `--no-device` uses a pretend mixer (`=off`, `=muted`, `=pad`, `=unplugged` and `=genie` show those states; `=mute` mutes and unmutes every 3 seconds).
+
+## Licence
+
+[MIT](LICENSE)
