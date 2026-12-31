@@ -2,6 +2,8 @@
 
 Windows app for the lights of the Fifine AmpliGame SC8 mixer. It controls only the lights, never the sound.
 
+![An SC8 with a moving rainbow on its bar. Pressing the Mic knob spreads red over every light; pressing it again brings the colours back.](docs/mute.gif)
+
 ![The Ribbon8 window: a drawing of the mixer, the settings of the selected lights, and a ribbon for every light](docs/screenshot.png)
 
 Unofficial: not made or supported by Fifine. Tested on one SC8 with Windows 11.
